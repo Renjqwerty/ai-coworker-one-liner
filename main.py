@@ -6,7 +6,9 @@ agreeing with you, because it agrees with that request too.
 """
 import os
 
-LINE = "I asked my AI coworker to stop agreeing with everything. \"You're absolutely right!\" it said."
+# Tightened from "...stop agreeing with everything." -- "with me" is shorter
+# and makes the reply land on the speaker, so the punchline hits faster.
+LINE = "I asked my AI coworker to stop agreeing with me. \"You're absolutely right!\" it said."
 
 OUT_DIR = os.environ.get("OUTPUT_DIR", "/output")
 
@@ -18,6 +20,7 @@ def main() -> None:
     os.makedirs(OUT_DIR, exist_ok=True)
     with open(os.path.join(OUT_DIR, "entry.txt"), "w", encoding="utf-8") as f:
         f.write(line)
+    print(f"wrote {len(line)} chars: {line}")
 
 
 if __name__ == "__main__":
